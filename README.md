@@ -23,16 +23,21 @@ Você pode acessar a CalculadoraJS pelo site: https://calculadorajs-rayandiniz.n
 Paara fazer uma doação pelo meu trabalho, você pode enviar um pix pelo link https://livepix.gg/rayandiniz
 
 ## :iphone: App Android (Capacitor)
-A calculadora também vira um app Android com o [Capacitor](https://capacitorjs.com). O site continua igual: o app usa os mesmos `index.html`, `main.js` e `style.css`.
+A calculadora também vira app Android com o [Capacitor](https://capacitorjs.com) e app de desktop para Linux e Windows com o [Electron](https://www.electronjs.org). Os apps usam os mesmos `index.html`, `main.js` e `style.css` do site.
 
 ```
 calculadora/
 ├── index.html, main.js, style.css   o site (usado também no app)
 ├── capacitor.config.json            nome do app e pacote com.rayandiniz.calculadora
-├── scripts/copiar-web.mjs           copia o site para www/ antes de montar o app
+├── scripts/copiar-web.mjs           copia o site para www/ em modo app (tela inteira)
 ├── android/                         projeto Android gerado pelo Capacitor
-└── .github/workflows/android-apk.yml  gera o APK de debug no GitHub Actions
+├── electron/main.cjs                janela do app de desktop (Linux e Windows)
+├── build/                           ícones do app de desktop (icon.png e icon.ico)
+├── design/icones/                   estilo de ícones dos apps simples da ZinidTech
+└── .github/workflows/               gera o APK e os apps de desktop no GitHub Actions
 ```
+
+No app (Android, Linux e Windows) a calculadora ocupa a tela inteira, com as cores da ZinidTech e um histórico das contas guardado no aparelho. No site, o visual continua o roxo de sempre, agora também com o histórico.
 
 **Gerar o APK pelo GitHub:** cada push na branch `android-capacitor` roda o workflow "APK Android (debug)". O APK fica em Actions → execução → Artifacts → `calculadora-debug-apk`.
 
@@ -45,3 +50,7 @@ npm run android:open       # ou abre o projeto no Android Studio
 ```
 
 Sempre que mudar o site, rode `npm run android:sync` para atualizar o app.
+
+**Apps de desktop:** `npm run desktop` abre o app no PC; `npm run desktop:linux` e `npm run desktop:windows` geram os instaláveis em `dist/`. Pelo GitHub, o workflow "Apps de desktop (Linux e Windows)" gera tudo a cada push na branch.
+
+**Ícones:** veja `design/icones/ESTILO.md`. Depois de mudar um glifo, rode `npm run icones`.

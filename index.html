@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>CalculadoraJS</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <h1>Calculadora</h1>
   <div class="container">
+    <section class="historico" aria-label="Histórico">
+      <div class="historico-topo">
+        <span>Histórico</span>
+        <button onclick="limparHistorico()" class="limpar" id="limpar-historico">Limpar</button>
+      </div>
+      <ul id="historico-lista"></ul>
+    </section>
     <input disabled id="tela" value="0">
     <div class="teclas">
       <button onclick="tcClear()" class="btn operator btnlg" id="ac">AC</button>
@@ -19,22 +26,22 @@
           <path d="M12 9l6 6M18 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </button>
-      <button onclick="setOperator(this)" class="btn operator" id="divi">/</button><br/>
+      <button onclick="setOperator(this)" class="btn operator" id="divi">÷</button>
       <button onclick="display(this)" class="btn" id="num7">7</button>
       <button onclick="display(this)" class="btn" id="num8">8</button>
       <button onclick="display(this)" class="btn" id="num9">9</button>
-      <button onclick="setOperator(this)" class="btn operator" id="multi">*</button><br/>
+      <button onclick="setOperator(this)" class="btn operator" id="multi">×</button>
       <button onclick="display(this)" class="btn" id="num4">4</button>
       <button onclick="display(this)" class="btn" id="num5">5</button>
       <button onclick="display(this)" class="btn" id="num6">6</button>
-      <button onclick="setOperator(this)" class="btn operator" id="menos">-</button><br/>
+      <button onclick="setOperator(this)" class="btn operator" id="menos">−</button>
       <button onclick="display(this)" class="btn" id="num1">1</button>
       <button onclick="display(this)" class="btn" id="num2">2</button>
       <button onclick="display(this)" class="btn" id="num3">3</button>
-      <button onclick="setOperator(this)" class="btn operator" id="mais">+</button><br/>
+      <button onclick="setOperator(this)" class="btn operator" id="mais">+</button>
       <button onclick="display(this)" class="btn" id="num0">0</button>
       <button onclick="setDecimal(this)" class="btn" id="dec">.</button>
-      <button onclick="calculate(this)" class="btn operator btnlg" id="igual">=</button>
+      <button onclick="calculate(this)" class="btn operator btnlg igual" id="igual">=</button>
     </div>
   </div>
   <script src="./main.js"></script>

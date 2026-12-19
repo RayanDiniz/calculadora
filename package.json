@@ -8,9 +8,10 @@
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
-    "desktop": "electron .",
-    "desktop:linux": "electron-builder --linux --publish never",
-    "desktop:windows": "electron-builder --win --publish never"
+    "desktop": "npm run build && electron .",
+    "desktop:linux": "npm run build && electron-builder --linux --publish never",
+    "desktop:windows": "npm run build && electron-builder --win --publish never",
+    "icones": "python3 design/icones/gerar-icones.py"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
@@ -29,13 +30,13 @@
     "appId": "com.rayandiniz.calculadora",
     "productName": "Calculadora",
     "directories": {
-      "output": "dist"
+      "output": "dist",
+      "buildResources": "build"
     },
     "files": [
-      "index.html",
-      "main.js",
-      "style.css",
-      "electron/**"
+      "www/**",
+      "electron/**",
+      "build/icon.png"
     ],
     "linux": {
       "target": [
