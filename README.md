@@ -21,3 +21,27 @@ Você pode acessar a CalculadoraJS pelo site: https://calculadorajs-rayandiniz.n
 
 ## :sos: Ajude-me
 Paara fazer uma doação pelo meu trabalho, você pode enviar um pix pelo link https://livepix.gg/rayandiniz
+
+## :iphone: App Android (Capacitor)
+A calculadora também vira um app Android com o [Capacitor](https://capacitorjs.com). O site continua igual: o app usa os mesmos `index.html`, `main.js` e `style.css`.
+
+```
+calculadora/
+├── index.html, main.js, style.css   o site (usado também no app)
+├── capacitor.config.json            nome do app e pacote com.rayandiniz.calculadora
+├── scripts/copiar-web.mjs           copia o site para www/ antes de montar o app
+├── android/                         projeto Android gerado pelo Capacitor
+└── .github/workflows/android-apk.yml  gera o APK de debug no GitHub Actions
+```
+
+**Gerar o APK pelo GitHub:** cada push na branch `android-capacitor` roda o workflow "APK Android (debug)". O APK fica em Actions → execução → Artifacts → `calculadora-debug-apk`.
+
+**Gerar o APK no seu PC** (precisa de Node 24, JDK 21 e Android SDK, que vem com o Android Studio):
+
+```bash
+npm install
+npm run android:apk        # APK em android/app/build/outputs/apk/debug/app-debug.apk
+npm run android:open       # ou abre o projeto no Android Studio
+```
+
+Sempre que mudar o site, rode `npm run android:sync` para atualizar o app.
