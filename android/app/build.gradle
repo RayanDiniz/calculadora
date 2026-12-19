@@ -16,7 +16,7 @@ android {
         // Na Play Store cada envio precisa de um versionCode maior que o anterior.
         // O workflow da loja passa o número da execução do GitHub Actions em VERSION_CODE.
         versionCode((System.getenv("VERSION_CODE") ?: "1").toInteger())
-        versionName "1.0.0"
+        versionName(System.getenv("VERSION_NAME") ?: "1.0.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

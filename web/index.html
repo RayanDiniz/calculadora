@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Calculadora simples e rápida da ZinidTech, com histórico das contas.">
+  <title>Calculadora ZinidTech</title>
+  <link rel="icon" type="image/svg+xml" href="./icone.svg">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="historico" aria-label="Histórico">
+      <div class="historico-topo">
+        <span>Histórico</span>
+        <button type="button" class="limpar" id="limpar-historico">Limpar</button>
+      </div>
+      <ul id="historico-lista"></ul>
+    </section>
+    <input id="tela" value="0" readonly tabindex="-1" inputmode="none" aria-label="Tela da calculadora">
+    <div class="teclas">
+      <button type="button" class="btn operator btnlg" id="ac" data-acao="limpar">AC</button>
+      <button type="button" class="btn" id="b" data-acao="apagar" aria-label="Apagar">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 5H9l-7 7 7 7h13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 9l6 6M18 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <button type="button" class="btn operator" id="divi" data-sinal="÷">÷</button>
+      <button type="button" class="btn" id="num7" data-numero="7">7</button>
+      <button type="button" class="btn" id="num8" data-numero="8">8</button>
+      <button type="button" class="btn" id="num9" data-numero="9">9</button>
+      <button type="button" class="btn operator" id="multi" data-sinal="×">×</button>
+      <button type="button" class="btn" id="num4" data-numero="4">4</button>
+      <button type="button" class="btn" id="num5" data-numero="5">5</button>
+      <button type="button" class="btn" id="num6" data-numero="6">6</button>
+      <button type="button" class="btn operator" id="menos" data-sinal="−">−</button>
+      <button type="button" class="btn" id="num1" data-numero="1">1</button>
+      <button type="button" class="btn" id="num2" data-numero="2">2</button>
+      <button type="button" class="btn" id="num3" data-numero="3">3</button>
+      <button type="button" class="btn operator" id="mais" data-sinal="+">+</button>
+      <button type="button" class="btn" id="num0" data-numero="0">0</button>
+      <button type="button" class="btn" id="dec" data-acao="ponto">.</button>
+      <button type="button" class="btn operator btnlg igual" id="igual" data-acao="igual">=</button>
+    </div>
+  </main>
+  <script src="./js/calculo.js"></script>
+  <script src="./js/historico.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,13 +1,15 @@
-"""Gera os ícones dos apps simples da ZinidTech a partir de um só desenho.
+"""Gera todos os ícones da Calculadora a partir de um só desenho.
 
-Uso (na raiz do repositório):  python3 design/icones/gerar-icones.py
+Uso (na raiz do repositório):  npm run icones   (ou python3 design/icones/gerar-icones.py)
+Precisa do Pillow e da fonte Inter.
 
-Cada glifo é uma lista de formas num quadro de 100 x 100. O mesmo desenho vira:
-  - SVG mestre (design/icones/*.svg)
+O glifo é uma lista de formas num quadro de 100 x 100. O mesmo desenho vira:
+  - design/icones/calculadora.svg e calculadora-1024.png (ícone mestre)
+  - web/icone.svg (ícone da aba do navegador)
   - ícones do Android (adaptativo, redondo, legado e monocromático) e telas de abertura
-  - ícones do app de desktop (build/icon.png e build/icon.ico, usados pelo Electron)
-  - a folha de referência do estilo (design/icones/estilo-icones.png)
-Para um app novo, crie um glifo em GLIFOS seguindo as regras de ESTILO.md.
+  - desktop/linux/icon.png e desktop/windows/icon.ico (apps de desktop)
+  - design/icones/estilo-icones.png (folha de referência)
+O estilo segue o padrão visual dos apps simples da ZinidTech (veja ESTILO.md).
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -39,22 +41,7 @@ GLIFOS = {
         ("linha", 13, 63, 37, 87, B), ("linha", 37, 63, 13, 87, B),          # ×
         ("linha", 58, 66, 92, 66, V), ("linha", 58, 84, 92, 84, V),          # = (destaque)
     ],
-    # Exemplos para os próximos apps do pacote (só na folha de referência).
-    "notas": [
-        ("retangulo", 16, 6, 84, 94, 14, B),
-        ("linha", 32, 32, 68, 32, B), ("linha", 32, 50, 68, 50, B), ("linha", 32, 68, 52, 68, V),
-    ],
-    "cronometro": [
-        ("circulo", 50, 56, 38, B), ("linha", 40, 6, 60, 6, B), ("linha", 50, 6, 50, 18, B),
-        ("linha", 50, 56, 66, 40, V),
-    ],
-    "tarefas": [
-        ("linha", 10, 28, 20, 38, V), ("linha", 20, 38, 36, 18, V),
-        ("linha", 50, 28, 90, 28, B), ("linha", 14, 64, 36, 64, B), ("linha", 50, 64, 90, 64, B),
-        ("linha", 14, 88, 36, 88, B), ("linha", 50, 88, 90, 88, B),
-    ],
 }
-NOMES = {"calculadora": "Calculadora", "notas": "Notas", "cronometro": "Cronômetro", "tarefas": "Tarefas"}
 
 
 # ---------- Desenho em PNG ----------
@@ -186,12 +173,11 @@ def marca(img, cx, cy, tamanho):
 
 # ---------- Desktop (Electron) ----------
 def desktop(glifo):
-    pasta = os.path.join(RAIZ, "build")
-    os.makedirs(pasta, exist_ok=True)
-    icone(glifo, 1024, "quadrado").save(os.path.join(pasta, "icon.png"))
+    # Linux usa PNG grande; Windows usa ICO com vários tamanhos.
+    icone(glifo, 1024, "quadrado").save(os.path.join(RAIZ, "desktop", "linux", "icon.png"))
     tamanhos = [16, 24, 32, 48, 64, 128, 256]
     imagens = [icone(glifo, t, "quadrado") for t in tamanhos]
-    imagens[-1].save(os.path.join(pasta, "icon.ico"), sizes=[(t, t) for t in tamanhos], append_images=imagens[:-1])
+    imagens[-1].save(os.path.join(RAIZ, "desktop", "windows", "icon.ico"), sizes=[(t, t) for t in tamanhos], append_images=imagens[:-1])
 
 
 # ---------- Folha de referência ----------
@@ -200,9 +186,9 @@ def folha():
     img = Image.new("RGB", (W, H), "#0b0c0e")
     d = ImageDraw.Draw(img)
     f = lambda peso, t: ImageFont.truetype(f"{FONTES}/Inter-{peso}.otf", t)
-    d.text((120, 110), "Ícones dos apps simples", font=f("ExtraBold", 84), fill=BRANCO)
+    d.text((120, 110), "Ícone da Calculadora", font=f("ExtraBold", 84), fill=BRANCO)
     marca(img, 0, 0, 1)  # carrega a fonte
-    d.text((120, 215), "Estilo único para o pacote de apps da ZinidTech", font=f("Medium", 40), fill=CINZA)
+    d.text((120, 215), "No padrão visual dos apps simples da ZinidTech", font=f("Medium", 40), fill=CINZA)
     marca_img = Image.new("RGB", (600, 120), "#0b0c0e")
     marca(marca_img, 300, 60, 64)
     img.paste(marca_img, (W - 720, 110))
@@ -250,29 +236,31 @@ def folha():
               "Traço de 11% do glifo, pontas e cantos redondos.",
               "Tudo branco, com um único detalhe vermelho.",
               "Sem texto, sombra ou contorno dentro do ícone.",
-              "Glifo no quadro de 100 em gerar-icones.py."]
+              "Glifo no quadro de 100, em gerar-icones.py."]
     for i, r in enumerate(regras):
         d.ellipse([rx, y + 82 + i * 52, rx + 12, y + 94 + i * 52], fill=VERMELHO)
         d.text((rx + 30, y + 88 + i * 52), r, font=f("Regular", 30), fill="#e4e4e7", anchor="lm")
 
-    # Exemplos do pacote
+    # Onde o ícone é usado
     y = 1380
-    d.text((120, y), "O pacote: calculadora e exemplos para os próximos apps", font=f("SemiBold", 34), fill=BRANCO)
-    for i, chave in enumerate(["calculadora", "notas", "cronometro", "tarefas"]):
-        ic = icone(GLIFOS[chave], 170)
-        cx = 120 + i * 260
-        img.paste(ic, (cx, y + 60), ic)
-        d.text((cx + 85, y + 262), NOMES[chave], font=f("Medium", 28), fill=CINZA, anchor="mm")
+    d.text((120, y), "Onde ele aparece", font=f("SemiBold", 34), fill=BRANCO)
+    usos = ["Android: ícone adaptativo, redondo, monocromático e tela de abertura",
+            "Linux e Windows: desktop/linux/icon.png e desktop/windows/icon.ico",
+            "Site: web/icone.svg, na aba do navegador",
+            "Play Store: play-store/icone-512.png e a imagem de destaque"]
+    for i, u in enumerate(usos):
+        d.ellipse([120, y + 82 + i * 52, 132, y + 94 + i * 52], fill=VERMELHO)
+        d.text((150, y + 88 + i * 52), u, font=f("Regular", 30), fill="#e4e4e7", anchor="lm")
     img.save(os.path.join(RAIZ, "design", "icones", "estilo-icones.png"))
 
 
 if __name__ == "__main__":
     pasta = os.path.join(RAIZ, "design", "icones")
-    for chave, glifo in GLIFOS.items():
-        with open(os.path.join(pasta, f"{chave}.svg"), "w") as arq:
-            arq.write(svg(glifo))
+    mestre = svg(GLIFOS["calculadora"])
+    for destino in (os.path.join(pasta, "calculadora.svg"), os.path.join(RAIZ, "web", "icone.svg")):
+        with open(destino, "w") as arq:
+            arq.write(mestre)
     icone(GLIFOS["calculadora"], 1024).save(os.path.join(pasta, "calculadora-1024.png"))
-    icone(GLIFOS["calculadora"], 512, "cheio").save(os.path.join(pasta, "calculadora-play-store-512.png"))
     if os.path.isdir(os.path.join(RAIZ, "android")):
         android(GLIFOS["calculadora"])
     desktop(GLIFOS["calculadora"])

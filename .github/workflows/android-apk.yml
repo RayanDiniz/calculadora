@@ -29,6 +29,9 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Testes do cálculo e do histórico
+        run: npm test
+
       - name: Copiar o site para o projeto Android
         run: npm run android:sync
 

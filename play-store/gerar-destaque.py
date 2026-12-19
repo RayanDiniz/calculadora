@@ -1,6 +1,6 @@
 """Gera a imagem de destaque (1024 x 500) e o ícone de 512 x 512 da página da Play Store.
 
-Uso (na raiz do repositório):  python3 loja/gerar-destaque.py
+Uso (na raiz do repositório):  npm run loja:imagens
 """
 import importlib.util
 import os
@@ -24,7 +24,7 @@ d.text((x, 248), "Simples, rápida e com histórico", font=fonte("Medium", 32), 
 d.rounded_rectangle([x, 312, x + 64, 320], radius=4, fill=icones.VERMELHO)
 largura = d.textlength("Zinid", font=fonte("Bold", 30)) + d.textlength("Tech", font=fonte("Regular", 30))
 icones.marca(img, x + largura / 2, 378, 30)  # marca() centraliza no ponto dado
-img.save(os.path.join(RAIZ, "loja", "destaque-1024x500.png"))
+img.save(os.path.join(RAIZ, "play-store", "destaque-1024x500.png"))
 
-icones.icone(icones.GLIFOS["calculadora"], 512, "cheio").save(os.path.join(RAIZ, "loja", "icone-512.png"))
+icones.icone(icones.GLIFOS["calculadora"], 512, "cheio").save(os.path.join(RAIZ, "play-store", "icone-512.png"))
 print("ok")
