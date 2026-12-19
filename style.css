@@ -1,176 +1,43 @@
+/* Calculadora ZinidTech: o mesmo visual no site e nos apps (Android, Linux e Windows).
+   No celular e nos apps ela ocupa a tela inteira; numa tela larga fica centralizada. */
+:root {
+  --fundo: #101114;
+  --painel: #17181d;
+  --tecla: #22232a;
+  --tecla-sinal: #2c2d35;
+  --vermelho: #e32636;
+  --branco: #ffffff;
+  --cinza: #a1a1aa;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
-}
-body {
-  width: 100%;
-  min-height: 100vh;
-  background-color: rgb(96, 8, 99);
-  background-image: linear-gradient(to top, rgb(20, 5, 20), rgb(40, 5, 40), rgb(80, 5, 80), rgb(160, 5, 160));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-}
-
-h1 {
-  color: aliceblue;
-  margin-bottom: 30px;
-  font-family: monospace;
-  text-transform: uppercase;
-}
-
-.container {
-  width: 282px;
-  padding: 1em;
-  border: none;
-  background-color: rgb(140, 5, 140);
-  border-radius: 10px;
-  box-shadow: rgb(0, 0, 0) 2px 2px 20px 0px;
-}
-.container #tela {
-  width: 100%;
-  height: 50px;
-  border: none;
-  background-color: rgb(50, 50, 50);
-  border-radius: 5px;
-  color: azure;
-  -webkit-text-fill-color: azure;
-  opacity: 1;
-  font-size: xx-large;
-  font-weight: 400;
-  padding: 10px;
-  margin-block: 10px;
-  text-align: right;
-}
-
-.teclas {
-  display: grid;
-  grid-template-columns: repeat(4, 55px);
-  gap: 10px;
-}
-.teclas .btn {
-  cursor: pointer;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
-  font-size: x-large;
-  background-color: rgb(52, 1, 68);
-  color: aliceblue;
-  -webkit-tap-highlight-color: transparent;
-}
-.teclas .btn:hover {
-  transform: scale(1.1);
-}
-.teclas .btn:active {
-  transform: scale(0.9);
-}
-.teclas .btnlg {
-  grid-column: span 2;
-}
-.teclas .operator {
-  background-color: rgb(183, 107, 255);
-}
-.teclas .icone {
-  width: 1em;
-  height: 1em;
-  vertical-align: middle;
-}
-
-/* ---------- Histórico ---------- */
-.historico {
-  color: aliceblue;
-  font-size: 13px;
-}
-.historico-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  opacity: 0.8;
-  margin-bottom: 4px;
-}
-.historico .limpar {
-  background: none;
-  border: none;
-  color: inherit;
-  font-size: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-#historico-lista {
-  list-style: none;
-  max-height: 84px;
-  overflow-y: auto;
-}
-#historico-lista .vazio {
-  opacity: 0.6;
-  padding: 4px 0;
-}
-.item-historico {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 3px 0;
-  background: none;
-  border: none;
-  color: inherit;
-  font-size: inherit;
-  text-align: right;
-  cursor: pointer;
-}
-.item-historico .conta {
-  opacity: 0.7;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.item-historico .resultado {
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-/* ---------- App (Android, Linux e Windows) ----------
-   O app usa a calculadora em tela inteira, com as cores da ZinidTech.
-   A classe "app" é colocada no <html> pelo script scripts/copiar-web.mjs. */
-.app {
-  --fundo: #101114;
-  --painel: #17181d;
-  --tecla: #22232a;
-  --vermelho: #e32636;
-  --branco: #ffffff;
-  --cinza: #a1a1aa;
-  height: 100%;
-  background: var(--fundo);
-}
-.app * {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.app body {
+html,
+body {
   height: 100%;
-  min-height: 0;
   background: var(--fundo);
-  display: block;
+}
+body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
 }
-.app h1 {
-  display: none;
-}
-.app .container {
+
+.container {
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background: var(--fundo);
-  border-radius: 0;
-  box-shadow: none;
 }
-.app .historico {
+
+/* ---------- Histórico ---------- */
+.historico {
   flex: 1;
   min-height: 0;
   display: flex;
@@ -179,55 +46,85 @@ h1 {
   font-size: 18px;
   color: var(--cinza);
 }
-.app .historico-topo {
+.historico-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
   font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  opacity: 1;
 }
-.app .historico .limpar {
-  text-decoration: none;
+.historico .limpar {
+  background: none;
+  border: none;
   color: var(--vermelho);
+  font-size: 15px;
   text-transform: none;
   letter-spacing: 0;
-  font-size: 15px;
   padding: 6px 0 6px 12px;
+  cursor: pointer;
 }
-.app #historico-lista {
+#historico-lista {
   flex: 1;
   min-height: 0;
-  max-height: none;
+  list-style: none;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
 }
-.app #historico-lista li:first-child {
+#historico-lista li:first-child {
   margin-top: auto;
 }
-.app #historico-lista .vazio {
+#historico-lista .vazio {
   text-align: right;
   opacity: 0.7;
+  padding: 4px 0;
 }
-.app .item-historico {
+.item-historico {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
   padding: 6px 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: inherit;
+  text-align: right;
+  cursor: pointer;
 }
-.app .item-historico .resultado {
+.item-historico .conta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-historico .resultado {
   color: var(--branco);
   font-weight: 600;
+  white-space: nowrap;
 }
-.app .container #tela {
-  height: auto;
+
+/* ---------- Tela ---------- */
+.container #tela {
+  width: 100%;
+  border: none;
   margin: 0;
   padding: 8px 20px 16px;
   background: none;
-  border-radius: 0;
   color: var(--branco);
   -webkit-text-fill-color: var(--branco);
+  opacity: 1;
   font-size: clamp(40px, 13vw, 64px);
   font-weight: 300;
+  text-align: right;
 }
-.app .teclas {
+
+/* ---------- Teclado ---------- */
+.teclas {
   flex: 0 0 auto;
   height: min(62vh, 125vw);
+  display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: 1fr;
   gap: 10px;
@@ -235,28 +132,65 @@ h1 {
   background: var(--painel);
   border-radius: 24px 24px 0 0;
 }
-.app .teclas .btn {
+.teclas .btn {
+  cursor: pointer;
   padding: 0;
+  border: none;
   border-radius: 18px;
   font-size: clamp(22px, 7vw, 32px);
   background: var(--tecla);
   color: var(--branco);
+  -webkit-tap-highlight-color: transparent;
 }
-.app .teclas .btn:hover {
-  transform: none;
+.teclas .btn:hover {
   filter: brightness(1.15);
 }
-.app .teclas .btn:active {
+.teclas .btn:active {
   transform: scale(0.94);
 }
-.app .teclas .operator {
-  background: #2c2d35;
+.teclas .btnlg {
+  grid-column: span 2;
+}
+.teclas .operator {
+  background: var(--tecla-sinal);
   color: var(--vermelho);
 }
-.app .teclas #ac {
+.teclas #ac {
   color: var(--branco);
 }
-.app .teclas .igual {
+.teclas .igual {
   background: var(--vermelho);
   color: var(--branco);
+}
+.teclas .icone {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+
+/* ---------- Tela larga (site no computador) ---------- */
+@media (min-width: 600px) and (min-height: 600px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .container {
+    width: 400px;
+    height: min(820px, calc(100vh - 48px));
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--fundo);
+    box-shadow: 0 0 0 1px #24252c, 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+  .container #tela {
+    font-size: 56px;
+  }
+  .teclas {
+    height: 470px;
+  }
+  .teclas .btn {
+    font-size: 28px;
+  }
 }
