@@ -50,7 +50,8 @@ jobs:
           ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/teste.jks" ANDROID_KEYSTORE_PASSWORD="$SENHA" \
             ANDROID_KEY_ALIAS=teste ANDROID_KEY_PASSWORD="$SENHA" VERSION_CODE=2 \
             ./gradlew bundleRelease --no-daemon
-          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | tail -1
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | tee /tmp/assinatura.txt
+          grep -q "jar verified" /tmp/assinatura.txt
           rm -f "$RUNNER_TEMP/teste.jks"
 
       - uses: actions/upload-artifact@v4
