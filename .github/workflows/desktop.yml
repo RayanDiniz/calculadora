@@ -2,7 +2,9 @@ name: Apps de desktop (Linux e Windows)
 
 on:
   push:
-    branches: [android-capacitor]
+    branches: [main, android-capacitor]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:

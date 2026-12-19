@@ -39,7 +39,7 @@ calculadora/
 
 No app (Android, Linux e Windows) a calculadora ocupa a tela inteira, com as cores da ZinidTech e um histórico das contas guardado no aparelho. No site, o visual continua o roxo de sempre, agora também com o histórico.
 
-**Gerar o APK pelo GitHub:** cada push na branch `android-capacitor` roda o workflow "APK Android (debug)". O APK fica em Actions → execução → Artifacts → `calculadora-debug-apk`.
+**Baixar o APK para testar:** cada push na `main` gera uma pré-release de teste em **Releases** (ex.: "Calculadora (teste 12)"), com o arquivo `calculadora-teste-N.apk`. Dá para abrir a página Releases no celular e baixar direto, sem login. Pushes em outras branches e pull requests também geram o APK, mas só em Actions → execução → Artifacts → `calculadora-debug-apk`.
 
 **Gerar o APK no seu PC** (precisa de Node 24, JDK 21 e Android SDK, que vem com o Android Studio):
 
