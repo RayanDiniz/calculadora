@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CalculadoraJS</title>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 </head>
 <body>
   <h1>Calculadora</h1>
@@ -14,8 +13,11 @@
     <input disabled id="tela" value="0">
     <div class="teclas">
       <button onclick="tcClear()" class="btn operator btnlg" id="ac">AC</button>
-      <button onclick="backSpace()" class="btn" id="b">
-        <i class="fa-solid fa-delete-left"></i>
+      <button onclick="backSpace()" class="btn" id="b" aria-label="Apagar">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 5H9l-7 7 7 7h13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 9l6 6M18 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
       </button>
       <button onclick="setOperator(this)" class="btn operator" id="divi">/</button><br/>
       <button onclick="display(this)" class="btn" id="num7">7</button>
@@ -29,9 +31,9 @@
       <button onclick="display(this)" class="btn" id="num1">1</button>
       <button onclick="display(this)" class="btn" id="num2">2</button>
       <button onclick="display(this)" class="btn" id="num3">3</button>
-      <button onclick="setOperator(this)" class="btn operator" id="mais">+</button></br/>
+      <button onclick="setOperator(this)" class="btn operator" id="mais">+</button><br/>
       <button onclick="display(this)" class="btn" id="num0">0</button>
-      <button onclick="setDecimal(this, true)" class="btn" id="dec">.</button>
+      <button onclick="setDecimal(this)" class="btn" id="dec">.</button>
       <button onclick="calculate(this)" class="btn operator btnlg" id="igual">=</button>
     </div>
   </div>

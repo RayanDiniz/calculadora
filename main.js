@@ -1,8 +1,21 @@
 const outputDisplay = document.getElementById("tela");
-const decimal = document.getElementById("dec");
+const operadores = "+-*/";
+
+function telaVazia() {
+  return outputDisplay.value == '0' || outputDisplay.value == 'Syntax error';
+}
+
+// Número que está sendo digitado agora (o trecho depois do último sinal).
+function numeroAtual() {
+  return outputDisplay.value.match(/[\d.]*$/)[0];
+}
+
+function ultimoEhOperador() {
+  return operadores.includes(outputDisplay.value.slice(-1));
+}
 
 function display(eId) {
-  if(outputDisplay.value == '0' || outputDisplay.value == 'Syntax error') {
+  if (telaVazia()) {
     outputDisplay.value = eId.textContent;
   } else {
     outputDisplay.value += eId.textContent;
@@ -11,30 +24,37 @@ function display(eId) {
 
 function tcClear() {
   outputDisplay.value = '0';
-  decimal.disabled = false;
 }
 
 function backSpace() {
-  if(outputDisplay.value.length == 1 || outputDisplay.value == '0' || outputDisplay.value == 'Syntax error') {
+  if (outputDisplay.value.length == 1 || telaVazia()) {
     outputDisplay.value = '0';
-    decimal.disabled = false;
   } else {
     outputDisplay.value = outputDisplay.value.substring(0, outputDisplay.value.length - 1);
   }
 }
 
 function setOperator(eId) {
-  if (outputDisplay.value == '0' || outputDisplay.value == 'Syntax error') {
+  if (telaVazia()) {
     outputDisplay.value = '0';
+  } else if (ultimoEhOperador()) {
+    // Dois sinais seguidos: troca o último pelo novo em vez de juntar os dois.
+    outputDisplay.value = outputDisplay.value.slice(0, -1) + eId.textContent;
   } else {
     outputDisplay.value += eId.textContent;
-    decimal.disabled = false;
   }
 }
 
 function setDecimal(eId) {
+  if (outputDisplay.value == 'Syntax error') {
+    outputDisplay.value = '0';
+  }
+  // Cada número aceita um ponto só.
+  if (numeroAtual().includes('.')) return;
+  if (numeroAtual() == '') {
+    outputDisplay.value += '0';
+  }
   outputDisplay.value += eId.textContent;
-  decimal.disabled = status;
 }
 
 function calculate() {

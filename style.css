@@ -64,3 +64,8 @@ h1 {
 .teclas .operator {
   background-color: rgb(183, 107, 255);
 }
+.teclas .icone {
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
