@@ -143,7 +143,14 @@ function mostrarHistorico() {
     linha.appendChild(botao);
     listaHistorico.appendChild(linha);
   }
-  listaHistorico.scrollTop = listaHistorico.scrollHeight;
+  rolarHistoricoParaOFim();
+}
+
+// As contas mais novas ficam embaixo, então a lista começa rolada até o fim.
+function rolarHistoricoParaOFim() {
+  if (listaHistorico) listaHistorico.scrollTop = listaHistorico.scrollHeight;
 }
 
 mostrarHistorico();
+window.addEventListener('load', rolarHistoricoParaOFim);
+window.addEventListener('resize', rolarHistoricoParaOFim);

@@ -29,7 +29,7 @@ A calculadora também vira app Android com o [Capacitor](https://capacitorjs.com
 calculadora/
 ├── index.html, main.js, style.css   o site (usado também no app)
 ├── capacitor.config.json            nome do app e pacote com.rayandiniz.calculadora
-├── scripts/copiar-web.mjs           copia o site para www/ em modo app (tela inteira)
+├── scripts/copiar-web.mjs           copia o site para www/, que vai dentro dos apps
 ├── android/                         projeto Android gerado pelo Capacitor
 ├── electron/main.cjs                janela do app de desktop (Linux e Windows)
 ├── build/                           ícones do app de desktop (icon.png e icon.ico)
@@ -37,7 +37,7 @@ calculadora/
 └── .github/workflows/               gera o APK e os apps de desktop no GitHub Actions
 ```
 
-No app (Android, Linux e Windows) a calculadora ocupa a tela inteira, com as cores da ZinidTech e um histórico das contas guardado no aparelho. No site, o visual continua o roxo de sempre, agora também com o histórico.
+O site e os apps (Android, Linux e Windows) têm o mesmo visual, nas cores da ZinidTech, com um histórico das contas guardado no aparelho. No celular e nos apps a calculadora ocupa a tela inteira; no computador, o site mostra a calculadora centralizada.
 
 **Baixar o APK para testar:** cada push na `main` gera uma pré-release de teste em **Releases** (ex.: "Calculadora (teste 12)"), com o arquivo `calculadora-teste-N.apk`. Dá para abrir a página Releases no celular e baixar direto, sem login. Pushes em outras branches e pull requests também geram o APK, mas só em Actions → execução → Artifacts → `calculadora-debug-apk`.
 
