@@ -54,3 +54,5 @@ Sempre que mudar o site, rode `npm run android:sync` para atualizar o app.
 **Apps de desktop:** `npm run desktop` abre o app no PC; `npm run desktop:linux` e `npm run desktop:windows` geram os instaláveis em `dist/`. Pelo GitHub, o workflow "Apps de desktop (Linux e Windows)" gera tudo a cada push na branch.
 
 **Ícones:** veja `design/icones/ESTILO.md`. Depois de mudar um glifo, rode `npm run icones`.
+
+**Play Store:** o passo a passo está em `docs/PLAY-STORE.md`; os textos e imagens da página da loja ficam em `loja/`, e a política de privacidade em `politica-de-privacidade.html`.

@@ -38,6 +38,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      # Confere que a versão da loja (AAB de release) compila e assina, com uma chave
+      # descartável criada aqui. A chave de verdade só é usada em "AAB para a Play Store".
+      - name: Conferir a versão da loja com uma chave descartável
+        working-directory: android
+        run: |
+          SENHA="$(openssl rand -hex 16)"
+          keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/teste.jks" -alias teste \
+            -keyalg RSA -keysize 2048 -validity 1 -storepass "$SENHA" -keypass "$SENHA" \
+            -dname "CN=Teste"
+          ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/teste.jks" ANDROID_KEYSTORE_PASSWORD="$SENHA" \
+            ANDROID_KEY_ALIAS=teste ANDROID_KEY_PASSWORD="$SENHA" VERSION_CODE=2 \
+            ./gradlew bundleRelease --no-daemon
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | tee /tmp/assinatura.txt
+          grep -q "jar verified" /tmp/assinatura.txt
+          rm -f "$RUNNER_TEMP/teste.jks"
+
       - uses: actions/upload-artifact@v4
         with:
           name: calculadora-debug-apk
