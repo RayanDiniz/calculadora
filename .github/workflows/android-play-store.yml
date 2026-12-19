@@ -5,6 +5,9 @@ name: AAB para a Play Store
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   aab:
     runs-on: ubuntu-latest

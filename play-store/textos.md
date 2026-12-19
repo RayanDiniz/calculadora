@@ -30,4 +30,4 @@ A Calculadora faz parte do pacote de apps simples da ZinidTech: apps leves, boni
 | `captura-2-digitando.png` | Capturas de tela do celular | 1080 x 2160 |
 | `captura-3-reusar-resultado.png` | Capturas de tela do celular | 1080 x 2160 |
 
-O ícone e o destaque são gerados por `python3 loja/gerar-destaque.py`. As capturas foram tiradas do próprio app num navegador.
+O ícone e o destaque são gerados por `npm run loja:imagens`. As capturas foram tiradas do próprio app num navegador.

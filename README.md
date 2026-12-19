@@ -1,58 +1,87 @@
-<h1 align="center">
-  <a href="calculadorajs-rayandiniz.netlify.app">
-    🔗 Calculadora
-  </a>
-</h1>
+<p align="center">
+  <img src="design/icones/calculadora-1024.png" alt="Ícone da Calculadora" width="128">
+</p>
 
-<p align="center">Aplicativo de calculadora feito com JavaScript, HTML e CSS.🚀</p>
-<p align="center"><i>"É mais fácil vencer um mau hábito hoje do que amanhã."</i> - Confúcio</p>
+<h1 align="center">Calculadora</h1>
 
-<div align="center">
-  <img src="https://img.shields.io/static/v1?label=-&message=JavaScript&color=FFD700&style=flat-square&logo=javascript">
-  <img src="https://img.shields.io/static/v1?label=-&message=HTML&color=D2691E&style=flat-square&logo=html5">
-  <img src="https://img.shields.io/static/v1?label=-&message=CSS3&color=00BFFF&style=flat-square&logo=css3">
-</div><br>
+<p align="center">
+  Calculadora simples, rápida e com histórico, da <b>ZinidTech</b>.<br>
+  Funciona no navegador, no Android, no Linux e no Windows, sem anúncios e sem coletar dados.
+</p>
 
-![CalculadoraJS](https://uploaddeimagens.com.br/images/004/063/247/full/imagem_2022-10-16_213840188.png?1665967122)
+<p align="center">
+  <a href="https://calculadora-zinidtech.netlify.app"><img src="https://img.shields.io/badge/Web-abrir%20no%20navegador-e32636?style=flat-square&logo=googlechrome&logoColor=white" alt="Web"></a>
+  <a href="https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Android.apk"><img src="https://img.shields.io/badge/Android-baixar%20APK-101114?style=flat-square&logo=android&logoColor=3DDC84" alt="Android"></a>
+  <a href="https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Windows-Instalador.exe"><img src="https://img.shields.io/badge/Windows-baixar-101114?style=flat-square&logo=windows&logoColor=white" alt="Windows"></a>
+  <a href="https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-baixar-101114?style=flat-square&logo=linux&logoColor=white" alt="Linux"></a>
+</p>
 
-## :on: Execução
-Para executar o projeto, basta rodar o "index.html" no navegador.
-Você pode acessar a CalculadoraJS pelo site: https://calculadorajs-rayandiniz.netlify.app
+<p align="center">
+  <img src="play-store/captura-1-historico.png" alt="Calculadora com histórico de contas" width="260">
+</p>
 
-## :sos: Ajude-me
-Paara fazer uma doação pelo meu trabalho, você pode enviar um pix pelo link https://livepix.gg/rayandiniz
+## Baixar
 
-## :iphone: App Android (Capacitor)
-A calculadora também vira app Android com o [Capacitor](https://capacitorjs.com) e app de desktop para Linux e Windows com o [Electron](https://www.electronjs.org). Os apps usam os mesmos `index.html`, `main.js` e `style.css` do site.
+A versão mais nova de cada plataforma está em **[Releases → Latest](https://github.com/RayanDiniz/calculadora/releases/latest)**,
+e as versões antigas continuam na **[lista de versões](https://github.com/RayanDiniz/calculadora/releases)**.
+
+| Plataforma | Download |
+|---|---|
+| 🌐 Web | [calculadora-zinidtech.netlify.app](https://calculadora-zinidtech.netlify.app) |
+| 🤖 Android | [Calculadora-Android.apk](https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Android.apk) |
+| 🪟 Windows | [Instalador](https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Windows-Instalador.exe) · [Portátil, sem instalar](https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Windows-Portatil.exe) |
+| 🐧 Linux | [AppImage](https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Linux.AppImage) · [.deb (Debian, Ubuntu, Mint)](https://github.com/RayanDiniz/calculadora/releases/latest/download/Calculadora-Linux.deb) |
+
+No Android, permita instalar apps desta fonte quando o celular pedir. No Windows, se aparecer o aviso do SmartScreen,
+clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+## Recursos
+
+- Tela inteira no celular e nos apps, centralizada no computador.
+- Histórico das contas: toque numa conta para usar o resultado de novo.
+- Respeita a ordem das operações (× e ÷ antes de + e −) e arredonda o erro de ponto flutuante (0,1 + 0,2 = 0,3).
+- Atalhos de teclado no computador: números, `+ - * /`, `Enter`, `Backspace` e `Esc`.
+- Funciona sem internet. Sem anúncios, sem conta e sem coleta de dados ([política de privacidade](https://calculadora-zinidtech.netlify.app/politica-de-privacidade.html)).
+
+## Estrutura
 
 ```
-calculadora/
-├── index.html, main.js, style.css   o site (usado também no app)
-├── capacitor.config.json            nome do app e pacote com.rayandiniz.calculadora
-├── scripts/copiar-web.mjs           copia o site para www/, que vai dentro dos apps
-├── android/                         projeto Android gerado pelo Capacitor
-├── electron/main.cjs                janela do app de desktop (Linux e Windows)
-├── build/                           ícones do app de desktop (icon.png e icon.ico)
-├── design/icones/                   estilo de ícones dos apps simples da ZinidTech
-└── .github/workflows/               gera o APK e os apps de desktop no GitHub Actions
+web/            o app em HTML, CSS e JavaScript: o site e a base de todas as plataformas
+android/        app Android (Capacitor)
+desktop/        apps de desktop (Electron): electron/ comum, linux/ e windows/ com os recursos de cada um
+play-store/     textos e imagens da página da Play Store
+design/icones/  ícone da Calculadora e o gerador de todos os tamanhos
+tests/          testes do cálculo e do histórico
+docs/           documentação
 ```
 
-O site e os apps (Android, Linux e Windows) têm o mesmo visual, nas cores da ZinidTech, com um histórico das contas guardado no aparelho. No celular e nos apps a calculadora ocupa a tela inteira; no computador, o site mostra a calculadora centralizada.
+Detalhes em [docs/ESTRUTURA.md](docs/ESTRUTURA.md).
 
-**Baixar o APK para testar:** cada push na `main` gera uma pré-release de teste em **Releases** (ex.: "Calculadora (teste 12)"), com o arquivo `calculadora-teste-N.apk`. Dá para abrir a página Releases no celular e baixar direto, sem login. Pushes em outras branches e pull requests também geram o APK, mas só em Actions → execução → Artifacts → `calculadora-debug-apk`.
+## Desenvolvimento
 
-**Gerar o APK no seu PC** (precisa de Node 24, JDK 21 e Android SDK, que vem com o Android Studio):
+Precisa do Node 24. O Android pede também o JDK 21 e o Android SDK.
 
 ```bash
 npm install
-npm run android:apk        # APK em android/app/build/outputs/apk/debug/app-debug.apk
-npm run android:open       # ou abre o projeto no Android Studio
+npm test                 # testes do cálculo e do histórico
+npm run desktop          # abre o app de desktop
+npm run desktop:linux    # gera AppImage e .deb em dist/
+npm run desktop:windows  # gera o instalador e o portátil em dist/
+npm run android:apk      # gera o APK de debug
 ```
 
-Sempre que mudar o site, rode `npm run android:sync` para atualizar o app.
+Para ver o site, basta abrir `web/index.html` no navegador.
 
-**Apps de desktop:** `npm run desktop` abre o app no PC; `npm run desktop:linux` e `npm run desktop:windows` geram os instaláveis em `dist/`. Pelo GitHub, o workflow "Apps de desktop (Linux e Windows)" gera tudo a cada push na branch.
+## Documentação
 
-**Ícones:** veja `design/icones/ESTILO.md`. Depois de mudar um glifo, rode `npm run icones`.
+- [Estrutura e decisões](docs/ESTRUTURA.md)
+- [Análise de segurança](docs/SEGURANCA.md)
+- [Versões oficiais e downloads](docs/VERSOES.md)
+- [Publicar na Play Store](docs/PLAY-STORE.md)
+- [Ícone e estilo](design/icones/ESTILO.md)
 
-**Play Store:** o passo a passo está em `docs/PLAY-STORE.md`; os textos e imagens da página da loja ficam em `loja/`, e a política de privacidade em `politica-de-privacidade.html`.
+## Ajude o projeto
+
+Para apoiar o trabalho, você pode enviar um Pix pelo link https://livepix.gg/rayandiniz
+
+<p align="center"><i>"É mais fácil vencer um mau hábito hoje do que amanhã."</i> - Confúcio</p>

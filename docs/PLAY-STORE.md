@@ -35,15 +35,14 @@ Cada execução tem um número maior, e ele vira o `versionCode` (a Play Store n
 
 1. **Criar app**: nome "Calculadora ZinidTech", idioma Português (Brasil), tipo App, Gratuito, e as declarações que o próprio Console pede.
 2. No painel, em **Configurar o app**:
-   - **Política de privacidade**: o arquivo `politica-de-privacidade.html` deste repositório precisa estar num endereço público
-     (por exemplo, no site da Netlify da calculadora, depois de trocar a branch de produção de `master` para `main`).
+   - **Política de privacidade**: use https://calculadora-zinidtech.netlify.app/politica-de-privacidade.html (arquivo `web/politica-de-privacidade.html`).
    - **Acesso ao app**: tudo disponível sem login.
    - **Anúncios**: não tem anúncios.
    - **Classificação do conteúdo**: responda o questionário (categoria Utilitários; sem violência, sexo, apostas ou compras).
    - **Público-alvo**: 13 anos ou mais evita as regras extras do programa para famílias; a escolha é sua.
    - **Segurança dos dados**: o app não coleta nem compartilha dados (o histórico fica só no aparelho).
    - **Categoria**: Ferramentas, e um e-mail de contato.
-3. **Página principal da loja**: textos e imagens da pasta `loja/` (veja `loja/textos.md`).
+3. **Página principal da loja**: textos e imagens da pasta `play-store/` (veja `play-store/textos.md`).
 
 ## 5. Teste fechado
 
