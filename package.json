@@ -2,18 +2,61 @@
   "name": "calculadora",
   "version": "1.0.0",
   "private": true,
-  "description": "Calculadora feita com JavaScript, HTML e CSS, empacotada como app Android com o Capacitor.",
+  "description": "Calculadora feita com JavaScript, HTML e CSS: site, app Android (Capacitor) e app de desktop para Linux e Windows (Electron).",
   "scripts": {
     "build": "node scripts/copiar-web.mjs",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "desktop": "electron .",
+    "desktop:linux": "electron-builder --linux --publish never",
+    "desktop:windows": "electron-builder --win --publish never"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0"
+    "@capacitor/cli": "^9.2.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "author": {
+    "name": "Rayan Diniz"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.rayandiniz.calculadora",
+    "productName": "Calculadora",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "style.css",
+      "electron/**"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "Rayan Diniz"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portatil.${ext}"
+    }
   }
 }
